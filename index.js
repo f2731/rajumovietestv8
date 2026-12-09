@@ -344,8 +344,7 @@ async function handleCheckNumbersCommand(sock, wasi_msg, from, msgText) {
 const DOC_MAX_MB = Number.isFinite(Number(process.env.DOC_MAX_MB)) && Number(process.env.DOC_MAX_MB) >= 1 ? Number(process.env.DOC_MAX_MB) : 1800;
 const DOC_MAX_BYTES = DOC_MAX_MB * 1024 * 1024;
 const DOC_MIN_FREE_BYTES = 256 * 1024 * 1024;
-const DOC_ALLOWED_MIME = /^(video\/(mp4|webm|x-matroska|quicktime)|application\/(octet-stream|x-matroska|vnd\.matroska)|audio\/.+|image\/.+|application\/pdf)$/i;
-
+const DOC_ALLOWED_MIME = /^(video\/(mp4|webm|x-matroska|quicktime)|application\/(octet-stream|x-matroska|vnd\.matroska|pdf|zip|x-zip-compressed|msword|vnd\.ms-excel|vnd\.ms-powerpoint)|audio\/(mpeg|mp4|wav|ogg|webm)|image\/(jpeg|png|gif|webp)|text\/(plain|csv))$/i;
 function isPrivateAddress(address) {
     if (net.isIPv4(address)) {
         const p = address.split('.').map(Number);
