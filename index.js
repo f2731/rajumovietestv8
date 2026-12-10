@@ -398,9 +398,13 @@ async function downloadAuthorizedFile(inputUrl, outputPath) {
         let response;
         try {
             response = await axios.get(parsed.toString(), {
-                responseType: 'stream', timeout: 120000, maxRedirects: 0,
+                responseType: 'stream', timeout: 300000, maxRedirects: 0,
                 validateStatus: status => (status >= 200 && status < 300) || (status >= 300 && status < 400),
-                headers: { 'User-Agent': 'WASI-MD-Authorized-File-Relay/1.0' }
+                headers: {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36',
+    'Accept': '*/*',
+    'Accept-Encoding': 'identity'
+}
             });
         } catch (e) {
             throw new Error(`Download request failed: ${e.message}`);
